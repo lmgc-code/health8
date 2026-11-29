@@ -7,11 +7,11 @@ Owners: Sentin8 Platform Engineering, Health8 Product Engineering
 > **References**: `sentin8-health8-technical-design.md` (master),
 > `sentin8/design/sentin8-flutter-component-library.md` (Flutter SDK),
 > `sentin8/design/sentin8-design-system.md` (design system),
-> `sentin8/design/sentin8-architecture-principles.md` §4.15 (RFW admin UI).
+> `sentin8/design/sentin8-architecture-principles.md` §4.15 (SDUI admin UI).
 
 ## 1. Executive Summary
 
-Health8 ships three Flutter apps and RFW admin pages:
+Health8 ships three Flutter apps and SDUI admin pages:
 
 | App | Slug | Audience |
 |---|---|---|
@@ -20,7 +20,7 @@ Health8 ships three Flutter apps and RFW admin pages:
 | Health8:eAdmin | `eadmin` | Staff - terminology, subscriptions, bulk export, audit |
 
 All apps route through `Bff8ApiClient → Sentin8:BFF /proxy/health8/...` - no
-direct service calls (Flutter SDK convention). Admin pages are RFW definitions
+direct service calls (Flutter SDK convention). Admin pages are SDUI definitions
 served by each service at `GET /v1/admin/ui/{page}` and rendered by
 Sentin8:Dash.
 
@@ -59,9 +59,9 @@ apps/ehealth/
 `health8:terminology:admin`, `health8:interop:admin`, `health8:workflow:admin`,
 `health8:consent:admin`.
 
-## 4. RFW Admin Pages
+## 4. SDUI Admin Pages
 
-Each service declares its admin pages in `registration.rs` (RFW definitions +
+Each service declares its admin pages in `registration.rs` (SDUI definitions +
 Material Icons code points). Sentin8:Dash discovers them at runtime.
 
 | Service | Pages |

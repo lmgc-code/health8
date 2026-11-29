@@ -19,7 +19,7 @@ Owners: Sentin8 Platform Engineering, Health8 Product Engineering
 
 Health8 is Sentin8's **healthcare vertical**: a multi-tenant, FHIR®-native,
 interoperable clinical data platform re-implemented as **Rust services on the
-Sentin8 platform**, with Flutter clinical apps and Dash RFW admin pages.
+Sentin8 platform**, with Flutter clinical apps and Dash SDUI admin pages.
 
 Health8 provides a **canonical clinical data repository (CDR)** - a
 model-agnostic store of clinical data (subjects, entries, documents,
@@ -60,7 +60,7 @@ Sentin8:Stat.
 | Server-side "bots" (AWS Lambda / in-process) | **Replaced.** Sentin8:Func (WASM modules) with the proxy-back pattern for domain data access. |
 | On-premise agent (HL7 v2 MLLP listener, DICOM, channel management) | **Replaced.** Health8:Interop owns HL7 v2 MLLP over Sentin8:TLS raw-TCP; DICOM is deferred (see §3). |
 | SCIM 2.0 provisioning server | **Deferred/optional** - provisioning becomes Sentin8:Auth events consumed by Health8 (`sentin8:auth:user:created` → patient/practitioner bootstrap). |
-| Web app (React SPA) | **Replaced.** Flutter apps (eHealth patient portal, eClinician, eAdmin) via Sentin8:BFF + RFW admin pages rendered by Sentin8:Dash. |
+| Web app (React SPA) | **Replaced.** Flutter apps (eHealth patient portal, eClinician, eAdmin) via Sentin8:BFF + SDUI admin pages rendered by Sentin8:Dash. |
 | Metrics/tracing stack | **Replaced.** Sentin8:Stat + `tracing` structured logs. |
 | Storage abstraction (S3/Azure/file) | **Replaced.** Sentin8:Storage for Binary resources, DICOM objects, and bulk-export artifacts. |
 
@@ -506,7 +506,7 @@ business-logic afterthought:
 | 6 | Interop (HL7 v2, C-CDA, Bulk Data, SMART, subscriptions) | ☐ |
 | 7 | Workflow (Task/CarePlan/ServiceRequest/appointments) | ☐ |
 | 8 | Consent (grants, data minimization, audit) | ☐ |
-| 9 | Apps (eHealth, eClinician, eAdmin) + RFW admin pages | ☐ |
+| 9 | Apps (eHealth, eClinician, eAdmin) + SDUI admin pages | ☐ |
 | 10 | E2E + packaging + hardening | ☐ |
 
 ## 9. Suggested Sentin8 platform additions

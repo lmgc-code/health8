@@ -39,7 +39,7 @@ Sentin8 platform.
 9. `sentin8-health8-data-model-technical-design.md` - **Data model**: full
    table catalog, RLS policies, per-service PG roles.
 10. `sentin8-health8-apps-technical-design.md` - **Apps**: eHealth, eClinician,
-    eAdmin + RFW admin pages.
+    eAdmin + SDUI admin pages.
 11. `sentin8-health8-cli-technical-design.md` - **CLI**: `health8-cli` vertical
     tooling.
 12. `sentin8-health8-ai-integration-design.md` - **AI**: Sentin8:AI consumption

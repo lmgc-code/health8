@@ -35,7 +35,7 @@ Health8 workspace, binary `health8-cli`, with a `lib.rs` for testability.
 - **No platform-CLI dependency** - the vertical CLI calls Health8 services
   directly (or via the shared SDK), never through `sentin8-cli`.
 - **Terminology import** is asynchronous: the CLI enqueues the import event and
-  polls for completion (or the operator uses the RFW admin page).
+  polls for completion (or the operator uses the SDUI admin page).
 
 ## 4. Crate Layout
 
