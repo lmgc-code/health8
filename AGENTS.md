@@ -1,4 +1,4 @@
-# AGENTS.md - Health8 (design-stage) Operating Rules
+# AGENTS.md - Health8 Operating Rules
 
 > Binding for all AI agent work opened in the `health8/` repo. Inherits the
 > platform rules from the aggregation root `../AGENTS.md` (the canonical
@@ -8,36 +8,46 @@
 
 ## Identity and kind
 
-- Domain unit: **design-stage** - docs only. No services, no registry, no
-  database, no fleet, no runtime artifacts. The group `Makefile` carries
-  only `lint` and `clean`; it builds nothing.
+- Domain unit: **vertical** under construction - healthcare. Each service, the
+  SDK facade, the CLI and each app is its own sibling git repository under
+  `health8/`. The group `Makefile` builds them in dependency order into one
+  shared build folder.
 
 ## What exists
 
-- `design/` - the programme design docs: the overview README plus the
-  technical designs (FHIR, openEHR, consent/CDR, terminology, interop,
-  workflow, data model, CLI, apps, AI integration, the vertical top-level).
+- `README.md`, `DESIGN.md`, `BUSINESS.md` - the group overview, the vertical
+  design and the business requirements.
+- `backlog.md` - the local implementation backlog.
+- `catalog.json`, `VERSION` - the service catalog and the group version.
+- `health8-sdk/` - the namespace facade: the canonical clinical model, the
+  wire contracts and the event payloads.
+- `health8-cdr/`, `health8-terminology/`, `health8-consent/`,
+  `health8-workflow/`, `health8-fhir/`, `health8-openehr/`,
+  `health8-interop/` - the services.
+- `health8-cli/`, `health8-ehealth/`, `health8-eclinician/`,
+  `health8-eadmin/` - the vertical tool and the apps.
 - `logo/`.
 
 ## Binding rules for this stage
 
-1. **Do not invent runtime artifacts.** No service repos, no `catalog.json`,
-   no `vertical-registry.json`, no make targets beyond what exists, no
-   database/DSN/env names as if they were real. The design docs describe
-   the target state; the implementation stage lands later, whole, under a
-   new story in the root `backlog.md` (target-state-only rule).
-2. **Design docs follow `documents.md`** (see the Documentation
-   Specification at the aggregation root): greenfield, reality-over-plans
-   only where reality exists, no migration/history/dates, Mermaid-diagram
-   requirements for every mechanism, the DESIGN.md/README.md/BUSINESS.md
-   separation once the units exist.
-3. **Design-first applies to the docs themselves**: a material change to
-   the health8 architecture first lands in a design doc, then (if it
-   creates work) as a story in the root `backlog.md`.
-4. **When implementation starts**, this file gains the full group shape
-   (identity/kind/registry/build/testing) per the platform group-file
-   pattern - do not pre-write sections for artifacts that do not exist.
-5. The shared digest below already binds: English only, no em-dash, no
+1. **Docs first.** A unit's `README.md`, `DESIGN.md` and `BUSINESS.md` are
+   written before its code, and change in the same change as the code. Each
+   carries the design that was written for it; there is no separate design
+   folder.
+2. **Docs follow `documents.md`** (the Documentation Specification at the
+   aggregation root): greenfield, reality over plans, no history or dates,
+   a diagram for every mechanism, the ten-section design layout.
+3. **A unit is built only against its docs.** Where the code and a doc
+   disagree, the doc changes first and the code follows.
+4. **The SDK is pinned by tag.** Every service and the CLI name the
+   `health8` facade by git tag, never by a local path. A change to the SDK is
+   committed and tagged before a service that needs it is built.
+5. **One shared build folder.** Build through the group `Makefile` or with
+   `CARGO_TARGET_DIR` set to the shared folder; a per-service build folder
+   does not fit on disk.
+6. **Work in the local `backlog.md`.** A story there is the unit of work; it
+   moves from open to done only when built, tested and documented.
+7. The shared digest below already binds: English only, no em-dash, no
    machine-absolute paths, no service counts / no language names in prose,
    `.tmp/` scratch discipline.
 

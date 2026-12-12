@@ -1,0 +1,58 @@
+[
+  {
+    "service_type": "health8:cdr",
+    "binary": "health8-cdr",
+    "start_priority": 10,
+    "database_env_vars": [
+      "HEALTH8_CDR_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:terminology",
+    "binary": "health8-terminology",
+    "start_priority": 20,
+    "database_env_vars": [
+      "HEALTH8_TERMINOLOGY_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:consent",
+    "binary": "health8-consent",
+    "start_priority": 20,
+    "database_env_vars": [
+      "HEALTH8_CONSENT_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:workflow",
+    "binary": "health8-workflow",
+    "start_priority": 20,
+    "database_env_vars": [
+      "HEALTH8_WORKFLOW_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:fhir",
+    "binary": "health8-fhir",
+    "start_priority": 30,
+    "database_env_vars": [
+      "HEALTH8_FHIR_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:openehr",
+    "binary": "health8-openehr",
+    "start_priority": 30,
+    "database_env_vars": [
+      "HEALTH8_OPENEHR_DATABASE_URL"
+    ]
+  },
+  {
+    "service_type": "health8:interop",
+    "binary": "health8-interop",
+    "start_priority": 30,
+    "database_env_vars": [
+      "HEALTH8_INTEROP_DATABASE_URL"
+    ]
+  }
+]

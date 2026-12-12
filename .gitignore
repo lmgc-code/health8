@@ -1,20 +1,23 @@
-# Sentin8 .gitignore — shared across all services and apps.
+# Sentin8 .gitignore - shared across all services and apps.
 
-# ── Environment ──────────────────────────────────────────────────────────
+# Child repositories - independent git repos placed alongside on disk.
+# The group repo tracks ONLY the group-level docs and build files.
+/health8-*/
+
+# Environment (never commit secrets or DSNs)
 .env
 .env.local
 .env.*.local
 # Keep the template committed.
 !.env.example
 
-# ── Rust ─────────────────────────────────────────────────────────────────
+# Rust
 /target/
 **/*.rs.bk
-Cargo.lock
 .run/
 .tmp/
 
-# ── Flutter / Dart ───────────────────────────────────────────────────────
+# Flutter / Dart
 **/.dart_tool/
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
@@ -22,6 +25,15 @@ Cargo.lock
 **/.pub-cache/
 **/.pub/
 **/build/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local org-repo clone (never commit)
+/.github/
 **/.flutter-test-cache/
 **/coverage/
 
